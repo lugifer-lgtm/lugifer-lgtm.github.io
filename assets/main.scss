@@ -2,19 +2,38 @@
 ---
 @import "minima";
 
-html, body {
+/* ==========================================================================
+   1. Base Theme & Typography
+   ========================================================================== */
+html,
+body {
   background-color: #121212 !important;
   color: #e0e0e0 !important;
 }
 
-.site-header, .site-footer {
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  line-height: 1.7 !important;
+  letter-spacing: -0.011em !important;
+}
+
+.site-header,
+.site-footer {
   background-color: #1e1e1e !important;
   border-bottom-color: #333 !important;
   border-top-color: #333 !important;
 }
-a, a:visited, .site-title, .page-link, .post-link { color: #00e676 !important; }
 
-a:hover,
+/* Global links (excludes button classes so button text stays dark) */
+a:not(.btn-primary):not(.request-btn):not(.btn-secondary),
+a:not(.btn-primary):not(.request-btn):not(.btn-secondary):visited,
+.site-title,
+.page-link,
+.post-link {
+  color: #00e676 !important;
+}
+
+a:not(.btn-primary):not(.request-btn):not(.btn-secondary):hover,
 .page-link:hover,
 .post-link:hover {
   color: #69f0ae !important;
@@ -25,7 +44,57 @@ a:hover,
   color: #aaa !important;
 }
 
-/* Card Grid Layout */
+/* Custom Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #121212;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00e676;
+}
+
+/* ==========================================================================
+   2. Hero Intro & Home Post Grid
+   ========================================================================== */
+.hero-section {
+  padding: 1.5rem 0 2rem 0;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #222;
+}
+
+.hero-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #ffffff !important;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.75rem;
+}
+
+.hero-bio {
+  font-size: 1.1rem;
+  color: #a0a0a0;
+  line-height: 1.6;
+  max-width: 600px;
+}
+
+.home .page-heading {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #888888;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.25rem;
+}
+
 .post-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -51,36 +120,28 @@ a:hover,
   font-size: 1.25rem;
   font-weight: bold;
 }
-/* font change */
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
-  line-height: 1.7 !important;
-  letter-spacing: -0.011em !important;
-}
 
-/* Styled dark scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #121212;
-}
-::-webkit-scrollbar-thumb {
-  background: #2a2a2a;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #00e676;
-}
-/* Dark theme code snippets */
-pre, code {
+/* ==========================================================================
+   3. Code Blocks, Syntax Highlighting & Blockquotes
+   ========================================================================== */
+pre,
+code {
   background-color: #1a1a1a !important;
   border: 1px solid #2a2a2a !important;
   border-radius: 6px;
   color: #69f0ae !important;
 }
 
-/* Minimalist accent blockquotes */
+.highlight,
+div.highlighter-rouge {
+  background-color: #1a1a1a !important;
+  border-radius: 6px;
+}
+
+.highlight pre {
+  margin-bottom: 0;
+}
+
 blockquote {
   border-left: 3px solid #00e676 !important;
   color: #b0b0b0 !important;
@@ -88,34 +149,247 @@ blockquote {
   margin-left: 0 !important;
   font-style: italic;
 }
-/* Sleek Hero Intro styling */
-.hero-section {
-  padding: 1.5rem 0 2rem 0;
-  margin-bottom: 2rem;
-  border-bottom: 1px solid #222; /* Muted line instead of bright <hr> */
+
+/* ==========================================================================
+   4. Post Navigation Cards (Previous / Next)
+   ========================================================================== */
+.post-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid #2a2a2a;
 }
 
-.hero-title {
-  font-size: 2.25rem;
-  font-weight: 800;
-  color: #ffffff !important;
-  letter-spacing: -0.03em;
-  margin-bottom: 0.75rem;
+.post-nav-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 16px 20px;
+  text-decoration: none !important;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.hero-bio {
-  font-size: 1.1rem;
-  color: #a0a0a0;
-  line-height: 1.6;
-  max-width: 600px; /* Keeps text readable and tight */
+.post-nav-card:hover {
+  transform: translateY(-3px);
+  border-color: #00e676;
+  text-decoration: none !important;
 }
 
-/* Style the "Posts" section heading */
-.home .page-heading {
-  font-size: 1.25rem;
+.post-nav-next {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.post-nav-label {
+  font-size: 0.78rem;
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: #888888;
+}
+
+.post-nav-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #00e676;
+  line-height: 1.35;
+}
+
+.post-nav-card:hover .post-nav-title {
+  color: #69f0ae;
+}
+
+.post-nav-date {
+  font-size: 0.82rem;
+  color: #aaaaaa;
+}
+
+@media screen and (max-width: 600px) {
+  .post-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .post-nav-next {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .post-nav-spacer {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   5. Giscus Comments & Badges
+   ========================================================================== */
+.comments-section {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid #2a2a2a;
+}
+
+.comments-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.comments-heading {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.giscus-badge,
+.request-code-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  margin-bottom: 1.25rem;
+  color: #00e676;
+  background-color: rgba(0, 230, 118, 0.12);
+  border: 1px solid rgba(0, 230, 118, 0.35);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.giscus-placeholder {
+  background-color: #1e1e1e;
+  border: 1px dashed #333;
+  border-left: 3px solid #00e676;
+  border-radius: 8px;
+  padding: 20px 22px;
+}
+
+.giscus-placeholder-title {
+  font-weight: 700;
+  color: #e0e0e0;
+  margin-bottom: 0.4rem;
+}
+
+.giscus-placeholder-text {
+  color: #aaaaaa;
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   6. Protected Code Vault & Request Access Buttons
+   ========================================================================== */
+.code-page-notice {
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  border-left: 3px solid #00e676;
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 1.75rem;
+}
+
+.code-page-notice p {
+  margin: 0;
+  color: #d0d0d0;
+  font-size: 0.95rem;
+}
+
+.protected-code pre,
+.protected-code code,
+.protected-code .highlight,
+.protected-code .highlighter-rouge {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+
+.request-code-card {
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 28px;
+  margin-top: 1rem;
+}
+
+.request-code-heading {
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0.75rem 0 0.6rem 0;
+}
+
+.request-code-text {
+  color: #b0b0b0;
+  margin-bottom: 1.5rem;
+}
+
+.request-code-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-primary,
+.btn-primary:visited,
+.request-btn,
+.request-btn:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.65rem;
+  background-color: #00e676;
+  color: #121212 !important;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 2px solid #00e676;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 230, 118, 0.2);
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover,
+.request-btn:hover {
+  background-color: transparent;
+  color: #00e676 !important;
+  box-shadow: 0 6px 20px rgba(0, 230, 118, 0.35);
+  transform: translateY(-2px);
+  text-decoration: none !important;
+}
+
+.btn-primary:active,
+.request-btn:active {
+  transform: translateY(0);
+}
+
+.btn-secondary,
+.btn-secondary:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.5rem;
+  background-color: transparent;
+  color: #00e676 !important;
+  border: 1px solid #333;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  border-color: #00e676;
+  color: #69f0ae !important;
+  text-decoration: none !important;
 }

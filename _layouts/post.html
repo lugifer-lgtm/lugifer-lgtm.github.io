@@ -1,0 +1,86 @@
+---
+layout: default
+---
+<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
+        {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
+        {{ page.date | date: date_format }}
+      </time>
+      {%- if page.author -%}
+        • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span class="p-author h-card" itemprop="name">{{ page.author }}</span></span>
+      {%- endif -%}</p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    {{ content }}
+  </div>
+
+  {%- if page.previous or page.next -%}
+  <nav class="post-nav" aria-label="Post navigation">
+    {%- if page.previous -%}
+      <a class="post-nav-card post-nav-prev" href="{{ page.previous.url | relative_url }}">
+        <span class="post-nav-label">&larr; Previous Post</span>
+        <span class="post-nav-title">{{ page.previous.title | escape }}</span>
+        <span class="post-nav-date">{{ page.previous.date | date: date_format }}</span>
+      </a>
+    {%- else -%}
+      <div class="post-nav-spacer" aria-hidden="true"></div>
+    {%- endif -%}
+
+    {%- if page.next -%}
+      <a class="post-nav-card post-nav-next" href="{{ page.next.url | relative_url }}">
+        <span class="post-nav-label">Next Post &rarr;</span>
+        <span class="post-nav-title">{{ page.next.title | escape }}</span>
+        <span class="post-nav-date">{{ page.next.date | date: date_format }}</span>
+      </a>
+    {%- else -%}
+      <div class="post-nav-spacer" aria-hidden="true"></div>
+    {%- endif -%}
+  </nav>
+  {%- endif -%}
+
+  <section class="comments-section" aria-label="Comments">
+    <div class="comments-header">
+      <h2 class="comments-heading">Comments</h2>
+      <span class="giscus-badge">Giscus</span>
+    </div>
+
+    <div class="giscus-placeholder">
+      <p class="giscus-placeholder-title">Discussion &amp; Comments (Giscus Placeholder)</p>
+      <p class="giscus-placeholder-text">
+        Comments will appear here once Giscus is connected to your GitHub repository Discussions.
+        Replace the commented script below in <code>_layouts/post.html</code> with your repository settings from
+        <a href="https://giscus.app" target="_blank" rel="noopener noreferrer">giscus.app</a>.
+      </p>
+      {%- comment -%}
+      To enable Giscus comments, uncomment and fill in your repository details from https://giscus.app:
+      <script src="https://giscus.app/client.js"
+              data-repo="lugifer-lgtm/YOUR_REPO"
+              data-repo-id="YOUR_REPO_ID"
+              data-category="Announcements"
+              data-category-id="YOUR_CATEGORY_ID"
+              data-mapping="pathname"
+              data-strict="0"
+              data-reactions-enabled="1"
+              data-emit-metadata="0"
+              data-input-position="top"
+              data-theme="dark"
+              data-lang="en"
+              crossorigin="anonymous"
+              async>
+      </script>
+      {%- endcomment -%}
+      <div class="giscus"></div>
+    </div>
+  </section>
+
+  {%- if site.disqus.shortname -%}
+    {%- include disqus_comments.html -%}
+  {%- endif -%}
+
+  <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
+</article>

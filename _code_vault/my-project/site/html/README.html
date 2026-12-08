@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>About Us</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">About Us</h1>
+</header>
+<h1 id="about-us">About Us</h1>
+<p>We are Priyanshu, Kanishk, and Praveen Palaniappan, part of Group
+1.</p>
+<h2 id="our-project">Our Project</h2>
+<p>Our project is a simple markdown to html converter.</p>
+<p>The purpose of our project is to convert Markdown files into HTML
+files.</p>
+<h2 id="what-we-are-learning">What We Are Learning</h2>
+<p>Through this project, we are learning:</p>
+<ul>
+<li>⁠Shell scripting</li>
+<li>⁠Usage of <code>pandoc</code></li>
+<li>Troubleshooting and debugging Shell scripts.</li>
+</ul>
+<h2 id="how-our-tool-works">How Our Tool Works</h2>
+<p>Our tool takes a directory that contains Markdown files, processes it
+and converts it into a directory of HTML files.</p>
+<p>First, the user gives the folder name, in our case <code>site</code>,
+to the ⁠ build.sh ⁠ script.</p>
+<p>The script then looks for all the Markdown files in that folder.</p>
+<p>Each Markdown file is converted into an HTML file using Pandoc.</p>
+<p>The HTML files are saved inside a new ⁠ <code>html</code> ⁠
+directory.</p>
+<p>The script also adds the header at the top and the footer at the
+bottom of each HTML file.</p>
+<p>For example, if the directory ⁠ <code>site</code> ⁠ contains
+⁠ <code>index.md</code> ⁠, ⁠ <code>about.md</code>,
+<code>notes.md</code> ⁠and <code>photo.png</code>, the tool creates
+⁠ <code>index.html</code>⁠, <code>about.html</code>,
+<code>notes.html</code> ⁠and copies <code>photo.png</code> inside the
+⁠ html ⁠ folder.</p>
+<h2 id="key-features-additions">Key Features &amp; Additions</h2>
+<p>This static site generator incorporates three core additions to
+expand its build capabilities: 1. <strong>Title Extraction (Addition
+3):</strong> Automatically parses the first <code># Heading</code> of
+each Markdown file using <code>grep</code> and <code>sed</code>, setting
+it as the HTML document title via Pandoc metadata. 2.
+<strong>Subdirectory Support (Addition 4):</strong> Automatically
+detects nested subfolders (such as <code>posts/</code>) and mirrors them
+in the output directory to organize converted HTML files cleanly. 3.
+<strong>Recursive Processing (Addition 5):</strong> Uses a recursive
+<code>find</code> loop to traverse any depth of nested folders
+dynamically, generating matching output directories while bypassing
+system folders like <code>_layout/</code> and <code>html/</code>.</p>
+<h2 id="how-to-run-build.sh">How to Run <code>build.sh</code></h2>
+<p>Download <code>isc-project-1.zip</code> file. It contains
+<code>build.sh</code>, <code>site</code> and <code>_layout</code>.</p>
+<p>Open terminal and open the directory of
+<code>isc-project-1</code>.</p>
+<pre><code>home/user/isc-project-1: ls 
+&gt; build.sh      site
+
+home/user/isc-project-1: ls site
+&gt; _layout   index.md    notes.md    README.md   photo.png</code></pre>
+<p>Here <code>_layout</code> contains <code>header.md</code> and
+<code>footer.md</code>.</p>
+<p>Let us run the command <code>./build.sh</code>:</p>
+<pre><code>home/user/isc-project-1: ./build.sh site
+&gt; Building: index.md --&gt; index.html
+&gt; Building: notes.md --&gt; notes.html
+&gt; Building: README.md --&gt; README.html
+&gt; Copying: site/photo.png --&gt; site/html/photo.png</code></pre>
+<p>You have succesfully converted files from <code>.md</code> to
+<code>.html</code> format.</p>
+<hr />
+<p>Now, let us review our newly made <code>html</code> directory.</p>
+<pre><code>home/user/isc-project-1: ls 
+&gt; build.sh      site
+
+home/user/isc-project-1: ls site
+&gt; _layout   index.md    notes.md    README.md   html
+
+home/user/isc-project-1: ls site/html
+&gt; index.html    notes.html    README.html   photo.png</code></pre>
+<h2 id="credit">Credit</h2>
+<p>Kanishk: Built the <code>build.sh</code> Shell script for the project
+and debugged errors.</p>
+<p>Praveen Palaniappan: Built script for the additional features and
+debugged <code>build.sh</code>.</p>
+<p>Priyanshu: Built <code>README.md</code>, <code>index.md</code> and
+<code>notes.md</code> and helped in testing of the script.</p>
+<h4
+id="note-we-admit-to-using-ai-for-troubleshooting-our-script-and-took-assistance-from-it-at-certain-dead-ends.-we-assure-the-final-submission-was-written-and-tested-by-our-group-and-is-not-a-product-of-plagarism.">NOTE:
+We admit to using AI for troubleshooting our script and took assistance
+from it at certain dead ends. We assure the final submission was written
+and tested by our group and is not a product of plagarism.</h4>
+</body>
+</html>

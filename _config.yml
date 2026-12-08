@@ -29,6 +29,10 @@ theme: minima
 plugins:
   - jekyll-feed
 
+header_pages:
+  - about.markdown
+  - code.md
+
 timezone: Asia/Kolkata
 
 # Exclude from processing.
